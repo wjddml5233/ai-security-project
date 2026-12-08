@@ -1,0 +1,10 @@
+원본 12건 → 매핑 8건 (중복 1, 제외 3)
+  SQL_INJECTION       app.py:105 [python.flask.security.injection.tainted-sql-string.tainted-sql-string, python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query]
+  DEBUG_MODE          app.py:128 [python.flask.security.audit.debug-enabled.debug-enabled]
+  XSS                 templates/post.html:107 [flask-xss-safe-filter]
+  COMMAND_INJECTION   vulnerability_tests/command_injection.py:9 [python.lang.security.audit.subprocess-shell-true.subprocess-shell-true]
+  HARDCODED_SECRET    vulnerability_tests/hardcoded_api_key.py:1 [hardcoded-api-key]
+  PATH_TRAVERSAL      vulnerability_tests/path_traversal.py:7 [path-traversal-unsafe-join]
+  WEAK_CRYPTO         vulnerability_tests/weak_hash.py:5 [weak-md5-password-hash]
+  WEAK_CRYPTO         vulnerability_tests/weak_hash.py:11 [weak-md5-password-hash]
+저장: /mnt/data/reviewwork/AI-security/reports/guide_mapping.json

@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+reports/
+.security_output/
+
+# Never store service-account JSON in this project.
+credentials/
+*service-account*.json
+*service_account*.json
+gcp-key*.json

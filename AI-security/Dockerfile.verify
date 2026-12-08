@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 SEMGREP_SEND_METRICS=off
+WORKDIR /project
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && useradd -m verifier
+COPY --chown=verifier:verifier app.py init_db.py init_board.py custom_rules.yml result.json run_security_pipeline.py ./
+COPY --chown=verifier:verifier security/ security/
+COPY --chown=verifier:verifier templates/ templates/
+COPY --chown=verifier:verifier vulnerability_tests/ vulnerability_tests/
+COPY --chown=verifier:verifier tests/ tests/
+RUN chown verifier:verifier /project
+USER verifier
+ENTRYPOINT ["python", "run_security_pipeline.py"]

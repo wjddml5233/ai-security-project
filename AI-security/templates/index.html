@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자유게시판</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Malgun Gothic', Arial, sans-serif;
+            background: #f5f6f8;
+            color: #253047;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 20px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #344c7e;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 38px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin: 0 0 12px;
+            font-size: 27px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .board {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .board-title {
+            padding: 25px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .write-btn {
+            background: #344c7e;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .write-btn:hover {
+            background: #263c6b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px 25px;
+            border-bottom: 1px solid #f1f3f5;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #fafbfc;
+            color: #64748b;
+        }
+
+        tbody tr:hover {
+            background: #fafbfc;
+        }
+
+        td a {
+            color: #253047;
+            text-decoration: none;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        .write-form {
+            display: none;
+            padding: 30px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #fafbfc;
+        }
+
+        .write-form h3 {
+            margin: 0 0 25px;
+        }
+
+        .write-form label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .write-form input,
+        .write-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce3ec;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 20px;
+        }
+
+        .write-form textarea {
+            height: 180px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #344c7e;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .welcome {
+                padding: 25px;
+            }
+
+            th, td {
+                padding: 13px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="/logout" class="logout-btn">로그아웃</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h1>자유게시판</h1>
+            <p>자유롭게 이야기를 나누고 정보를 공유하는 공간입니다.</p>
+        </div>
+
+        <div class="board">
+
+            <div class="board-title">
+                <span>최근 게시글</span>
+                <button class="write-btn" onclick="toggleWrite()">글쓰기</button>
+            </div>
+
+            <div class="write-form" id="writeForm">
+
+                <h3>게시글 작성</h3>
+
+                <form action="/write" method="POST">
+
+                    <label>제목</label>
+                    <input type="text" name="title"
+                           placeholder="제목을 입력하세요" required>
+
+                    <label>내용</label>
+                    <textarea name="content"
+                              placeholder="내용을 입력하세요" required></textarea>
+
+                    <button type="submit" class="submit-btn">등록하기</button>
+
+                </form>
+
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>제목</th>
+                        <th>작성자</th>
+                        <th>작성일</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for post in posts %}
+                    <tr>
+                        <td>{{ post.id }}</td>
+                        <td>
+                            <a href="/post/{{ post.id }}">{{ post.title }}</a>
+                        </td>
+                        <td>{{ post.author }}</td>
+                        <td>{{ post.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            등록된 게시글이 없습니다.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+        function toggleWrite() {
+            const form = document.getElementById('writeForm');
+
+            if (form.style.display === 'block') {
+                form.style.display = 'none';
+            } else {
+                form.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>

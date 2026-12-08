@@ -1,0 +1,4 @@
+수정안(diff): /mnt/data/reviewwork/AI-security/reports/imported_xss_post.diff
+검증 결과: /mnt/data/reviewwork/AI-security/reports/imported_xss_post_validation.json
+최종 상태: INCONCLUSIVE / 기준 Semgrep 재검사 실패: Semgrep 실행 파일이 없습니다. pip install semgrep 후 다시 실행하세요.
+exit_code=2

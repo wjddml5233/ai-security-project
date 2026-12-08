@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 결과</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Malgun Gothic', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f8fafc);
+            color: #253047;
+        }
+
+        .result-box {
+            width: 440px;
+            padding: 55px 45px;
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 45px rgba(30, 45, 70, 0.09);
+            text-align: center;
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #e7f5ed;
+            color: #23945d;
+        }
+
+        .fail {
+            background: #fdecec;
+            color: #df5050;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin: 0 0 15px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #8a94a6;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        a {
+            display: block;
+            padding: 16px;
+            border-radius: 9px;
+            background: #344c7e;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: #263c6b;
+        }
+
+        @media (max-width: 500px) {
+            .result-box {
+                width: calc(100% - 32px);
+                padding: 45px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-box">
+
+        {% if success %}
+
+            <div class="icon success">✓</div>
+
+            <h1>로그인 성공</h1>
+
+            <p>
+                정상적으로 로그인되었습니다.<br>
+                서비스를 이용하실 수 있습니다.
+            </p>
+
+        {% else %}
+
+            <div class="icon fail">✕</div>
+
+            <h1>로그인 실패</h1>
+
+            <p>
+                아이디 또는 비밀번호가 올바르지 않습니다.<br>
+                입력한 정보를 다시 확인해 주세요.
+            </p>
+
+        {% endif %}
+
+        <a href="/login">로그인 화면으로 돌아가기</a>
+
+    </div>
+
+</body>
+</html>

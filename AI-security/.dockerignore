@@ -1,0 +1,17 @@
+.env
+.env.*
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+.pytest_cache
+reports
+evidence
+examples
+*.db
+
+credentials
+*service-account*.json
+*service_account*.json
+gcp-key*.json

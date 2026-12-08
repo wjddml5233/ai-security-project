@@ -1,0 +1,51 @@
+rules:
+  - id: flask-xss-safe-filter
+    languages:
+      - generic
+    severity: ERROR
+    message: "XSS 취약점: Jinja2 safe 필터 사용으로 HTML 이스케이프가 비활성화됨"
+    pattern: "{{ post.content | safe }}"
+
+  - id: path-traversal-unsafe-join
+    languages:
+      - python
+    severity: WARNING
+    message: "Path Traversal 위험: 입력된 파일명을 경로에 직접 연결함"
+    patterns:
+      - pattern: os.path.join($FOLDER, $FILENAME)
+
+  - id: hardcoded-api-key
+    languages:
+      - python
+    severity: ERROR
+    message: "하드코딩된 API Key 발견"
+    pattern: API_KEY = $VALUE
+
+  - id: weak-md5-password-hash
+    languages:
+      - python
+    severity: ERROR
+    message: "취약한 해시 알고리즘 MD5 사용 발견"
+    pattern: hashlib.md5(...)
+  # 교육용 프로젝트의 실제 SQL 문자열 결합 사례 전용 Rule.
+  # 문자열 조립의 모든 변형을 탐지하는 범용 SQLi Rule은 아니므로 탐지 결과는 검토 필요.
+  - id: project-sql-string-concat
+    languages:
+      - python
+    severity: ERROR
+    message: "SQL Injection 위험: SELECT 쿼리를 문자열 결합으로 생성함"
+    pattern-regex: '(?i)\bquery\s*=\s*["'']\s*SELECT[^\r\n]*\+'
+
+  - id: project-subprocess-shell-true
+    languages:
+      - python
+    severity: ERROR
+    message: "명령 삽입 위험: subprocess.run에서 shell=True 사용"
+    pattern: subprocess.run(..., shell=True, ...)
+
+  - id: project-flask-debug-mode
+    languages:
+      - python
+    severity: WARNING
+    message: "개발 서버 디버그 모드 - 운영 환경에서는 비활성화"
+    pattern: app.run(..., debug=True, ...)

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Malgun Gothic', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #253047;
+        }
+
+        .login-box {
+            width: 440px;
+            background: white;
+            padding: 50px 45px;
+            border-radius: 16px;
+            box-shadow: 0 12px 45px rgba(30, 45, 70, 0.09);
+            border: 1px solid #e8edf3;
+        }
+
+        h1 {
+            font-size: 29px;
+            text-align: center;
+            margin: 0 0 12px;
+            font-weight: 700;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 14px;
+            color: #8a94a6;
+            margin-bottom: 40px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce3ec;
+            border-radius: 9px;
+            font-size: 15px;
+            margin-bottom: 24px;
+            background: #f9fafc;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5479c9;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(84, 121, 201, 0.1);
+        }
+
+        input::placeholder {
+            color: #a3adbb;
+        }
+
+        .options {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -8px;
+            margin-bottom: 28px;
+        }
+
+        .options span {
+            font-size: 13px;
+            color: #8b96a8;
+        }
+
+        button {
+            width: 100%;
+            background: #344c7e;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #263c6b;
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            height: 1px;
+            background: #edf0f4;
+            margin: 35px 0 22px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #9ca5b4;
+        }
+
+        @media (max-width: 500px) {
+            .login-box {
+                width: calc(100% - 32px);
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>로그인</h1>
+        <p class="description">계정 정보를 입력하여 로그인하세요.</p>
+
+        <form action="/login" method="POST">
+
+            <label>아이디</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="아이디를 입력하세요"
+                autocomplete="username"
+                required
+            >
+
+            <label>비밀번호</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="비밀번호를 입력하세요"
+                autocomplete="current-password"
+            >
+
+            <div class="options">
+                <span>아이디와 비밀번호를 확인해 주세요.</span>
+            </div>
+
+            <button type="submit">로그인</button>
+
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+            계정 로그인
+        </div>
+
+    </div>
+
+</body>
+</html>

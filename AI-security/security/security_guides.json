@@ -1,0 +1,58 @@
+{
+  "SQL_INJECTION": {
+    "title": "SQL Injection",
+    "cwe": ["CWE-89"],
+    "risk": "사용자 입력을 SQL 문자열에 결합하면 쿼리 구조가 바뀔 수 있음",
+    "guidance": "문자열 결합이나 f-string을 사용하지 말고 sqlite3의 ? 플레이스홀더 등 파라미터화된 쿼리를 사용한다. 기존 로그인 동작을 유지한다.",
+    "example": "cursor.execute('SELECT * FROM users WHERE username = ? AND password = ?', (username, password))",
+    "references": ["https://cwe.mitre.org/data/definitions/89.html", "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"]
+  },
+  "XSS": {
+    "title": "Cross-Site Scripting",
+    "cwe": ["CWE-79"],
+    "risk": "사용자 입력을 HTML 이스케이프 없이 출력하면 브라우저에서 공격 코드가 실행될 수 있음",
+    "guidance": "Jinja2 템플릿에서 사용자 입력에 적용한 |safe를 제거하여 자동 이스케이프를 유지한다. HTML 허용이 꼭 필요할 때만 별도 허용 목록 Sanitizer를 검토한다.",
+    "example": "{{ post.content }}",
+    "references": ["https://cwe.mitre.org/data/definitions/79.html", "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"]
+  },
+  "COMMAND_INJECTION": {
+    "title": "OS Command Injection",
+    "cwe": ["CWE-78"],
+    "risk": "신뢰할 수 없는 입력을 쉘 명령어로 전달할 경우 임의 명령이 실행될 수 있음",
+    "guidance": "shell=True와 문자열로 만든 쉘 명령을 피하고, 고정된 실행 파일과 검증된 인자 목록을 shell=False로 전달한다. 운영체제별 옵션은 분리한다.",
+    "example": "subprocess.run(['ping', '-c', '2', validated_host], shell=False, check=False)",
+    "references": ["https://cwe.mitre.org/data/definitions/78.html", "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"]
+  },
+  "PATH_TRAVERSAL": {
+    "title": "Path Traversal",
+    "cwe": ["CWE-22"],
+    "risk": "파일 이름에 ../ 등이 포함되면 허용된 디렉터리 바깥의 파일에 접근할 수 있음",
+    "guidance": "base_dir 및 후보 경로를 resolve()한 후 후보가 base_dir 하위인지 확인한다. 필요시 파일명 허용 목록을 사용한다. os.path.join 자체는 취약점의 충분조건이 아니다.",
+    "example": "candidate = (base_dir / filename).resolve(); candidate.relative_to(base_dir)",
+    "references": ["https://cwe.mitre.org/data/definitions/22.html"]
+  },
+  "HARDCODED_SECRET": {
+    "title": "Hardcoded Secret",
+    "cwe": ["CWE-798"],
+    "risk": "코드 또는 Git 기록에 고정된 인증 정보가 포함되면 유출될 수 있음",
+    "guidance": "실제 인증 값은 소스코드에서 제거하고 환경변수 또는 비밀 관리 시스템에서 읽는다. 이미 노출된 실제 비밀 값은 반드시 교체한다. 비밀 원문은 AI 요청에 보내지 않는다.",
+    "example": "api_key = os.environ['SERVICE_API_KEY']",
+    "references": ["https://cwe.mitre.org/data/definitions/798.html"]
+  },
+  "WEAK_CRYPTO": {
+    "title": "Weak Password Hash",
+    "cwe": ["CWE-916", "CWE-327"],
+    "risk": "MD5 등 빠른 일반 목적 해시만으로 비밀번호를 저장하면 오프라인 대입 공격에 취약함",
+    "guidance": "비밀번호 저장에는 Argon2id 또는 scrypt, bcrypt 등 비밀번호 전용 KDF와 무작위 salt를 사용한다. 기존 저장 형식과의 호환성을 고려한 마이그레이션이 필요하다. MD5를 쓰는 모든 상황이 취약한 것은 아니다.",
+    "example": "hashlib.scrypt(password.encode(), salt=os.urandom(16), n=2**14, r=8, p=1)",
+    "references": ["https://cwe.mitre.org/data/definitions/916.html", "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"]
+  },
+  "DEBUG_MODE": {
+    "title": "Production Debug Mode",
+    "cwe": ["CWE-489"],
+    "risk": "개발 서버의 디버그 모드를 운영 환경에 공개하면 정보가 노출될 수 있음",
+    "guidance": "운영 환경에서는 debug=False를 사용하고 배포용 WSGI 서버를 통해 실행한다.",
+    "example": "app.run(debug=False)",
+    "references": ["https://cwe.mitre.org/data/definitions/489.html"]
+  }
+}

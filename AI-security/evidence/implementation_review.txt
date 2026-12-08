@@ -1,0 +1,2 @@
+AST syntax parse: 11/11 files passed
+Review scope: API key via environment, no automatic original-file modification, single-file path validation, scan failure and target-skip handling, candidate vs PR approval separation. Test doubles do not constitute live scan or API results.

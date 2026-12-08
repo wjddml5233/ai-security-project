@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+semgrep>=1.80
+openai>=1.50
+pytest>=8
+google-genai>=1.30,<3
+
+google-auth>=2.30,<3
