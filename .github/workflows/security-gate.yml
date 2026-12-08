@@ -52,6 +52,7 @@ jobs:
       - name: Run pipeline inspect & pytest regression suite
         env:
           PYTHONUTF8: "1"
+          PYTHONPATH: "AI-security"
         run: |
           if [ -f AI-security/run_security_pipeline.py ]; then
             python AI-security/run_security_pipeline.py inspect --live-scan > ci-artifacts/inspect_cli.txt 2>&1 || true
